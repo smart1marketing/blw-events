@@ -16,6 +16,10 @@
 (function () {
   "use strict";
 
+  // Where this <script> tag sits on the page — used when the page hasn't got a
+  // container of its own (page builders often strip stray divs).
+  var SELF = document.currentScript;
+
   var FEEDS = [
     "https://raw.githubusercontent.com/smart1marketing/blw-events/main/events.json",
     "https://cdn.jsdelivr.net/gh/smart1marketing/blw-events@main/events.json",
@@ -204,18 +208,44 @@
       .catch(function () { return fetchFeed(i + 1); });
   }
 
-  function start() {
+  function findMount() {
     var mount = document.getElementById(MOUNT_ID);
-    if (!mount) return; // page hasn't got the container
+    if (mount) return mount;
+    // No container on the page: drop one in right where the script tag is, so
+    // the whole embed is a single <script> line.
+    mount = document.createElement("div");
+    mount.id = MOUNT_ID;
+    if (SELF && SELF.parentNode) SELF.parentNode.insertBefore(mount, SELF.nextSibling);
+    else document.body.appendChild(mount);
+    return mount;
+  }
+
+  function start() {
+    if (window.__blwEventsLoaded) return;   // survives a builder pasting it twice
+    window.__blwEventsLoaded = true;
+    var mount = findMount();
+    if (!mount) return;
     injectStyles();
     mount.innerHTML = '<div class="blw-empty">Loading events…</div>';
     fetchFeed().then(function (data) {
       render(mount, data);
+      postHeight();
+      setTimeout(postHeight, 400);
     }).catch(function () {
       mount.innerHTML = '<div class="blw-empty">Events are taking a moment to load. ' +
         '<a href="' + DEFAULT_RSVP + '" target="_blank" rel="noopener">See them on Facebook</a>.</div>';
     });
   }
+
+  // When this runs inside an iframe, keep the parent page informed of our
+  // height so the frame can grow with the content.
+  function postHeight() {
+    if (window.parent === window) return;
+    var h = Math.max(
+      document.body.scrollHeight, document.documentElement.scrollHeight, 200);
+    try { window.parent.postMessage({ blwEventsHeight: h }, "*"); } catch (e) {}
+  }
+  window.addEventListener("resize", postHeight);
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();

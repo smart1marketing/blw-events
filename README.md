@@ -13,17 +13,24 @@ but the public events listing — no keys, no customer data.
 
 ## Putting it on a page (Simvoly, HighLevel, anywhere)
 
-Add an HTML / custom-code block containing:
+Add an HTML / custom-code block containing this **one line** — no container
+div needed, the widget plants its own:
 
 ```html
-<div id="blw-events"></div>
 <script src="https://cdn.jsdelivr.net/gh/smart1marketing/blw-events@main/events.js"></script>
 ```
 
-That's the whole install. The widget builds its own month tabs from whatever
-is in the feed, hides events once their date has passed, and keeps the same
-card design and RSVP / Add to Google / Add to Apple+Outlook buttons the site
-used before.
+If the page builder strips `<script>` tags out of HTML blocks, use the iframe
+version instead:
+
+```html
+<iframe src="https://smart1marketing.github.io/blw-events/embed.html"
+        style="width:100%;height:1200px;border:0;" loading="lazy"></iframe>
+```
+
+Either way the widget builds its own month tabs from whatever is in the feed,
+hides events once their date has passed, and keeps the same card design and
+RSVP / Add to Google / Add to Apple+Outlook buttons the site used before.
 
 ## Event shape
 
