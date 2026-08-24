@@ -13,24 +13,33 @@ but the public events listing — no keys, no customer data.
 
 ## Putting it on a page (Simvoly, HighLevel, anywhere)
 
-Add an HTML / custom-code block containing this **one line** — no container
-div needed, the widget plants its own:
+Simvoly's HTML blocks strip `<script>` tags, so use the iframe — it's plain
+HTML and works in any builder:
+
+```html
+<iframe src="https://smart1marketing.github.io/blw-events/embed.html"
+        title="Upcoming Events"
+        style="width:100%;height:900px;border:0;overflow:hidden;"
+        loading="lazy"></iframe>
+```
+
+Pick the height to suit the page: only one month shows at a time, so 900px
+usually sits right. Big gap underneath? Go shorter. Scrollbar inside the
+frame? Go taller. The dashboard has a dropdown that writes the snippet for
+you.
+
+The widget builds its own month tabs from whatever is in the feed, hides
+events once their date has passed, and keeps the same card design and RSVP /
+Add to Google / Add to Apple+Outlook buttons the site used before.
+
+<details>
+<summary>Script version (for builders that allow scripts)</summary>
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/smart1marketing/blw-events@main/events.js"></script>
 ```
 
-If the page builder strips `<script>` tags out of HTML blocks, use the iframe
-version instead:
-
-```html
-<iframe src="https://smart1marketing.github.io/blw-events/embed.html"
-        style="width:100%;height:1200px;border:0;" loading="lazy"></iframe>
-```
-
-Either way the widget builds its own month tabs from whatever is in the feed,
-hides events once their date has passed, and keeps the same card design and
-RSVP / Add to Google / Add to Apple+Outlook buttons the site used before.
+</details>
 
 ## Event shape
 
